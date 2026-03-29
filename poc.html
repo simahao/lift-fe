@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TechQuery | Industrial Query Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed": "#d6e3ff",
+              "background": "#f8f9fa",
+              "surface-dim": "#d1dce0",
+              "secondary": "#5d5f65",
+              "surface-bright": "#f8f9fa",
+              "secondary-fixed": "#e2e2e9",
+              "on-tertiary-fixed-variant": "#54536f",
+              "on-primary-fixed": "#003e7e",
+              "on-primary": "#f6f7ff",
+              "on-error": "#fff7f6",
+              "primary-container": "#d6e3ff",
+              "surface-container": "#eaeff1",
+              "surface-container-highest": "#dbe4e7",
+              "tertiary-dim": "#51516c",
+              "surface": "#f8f9fa",
+              "tertiary-fixed-dim": "#cbc9e9",
+              "surface-variant": "#dbe4e7",
+              "on-primary-fixed-variant": "#005ab1",
+              "on-secondary": "#f8f8ff",
+              "on-tertiary": "#fbf7ff",
+              "surface-container-high": "#e3e9ec",
+              "surface-container-low": "#f1f4f6",
+              "on-primary-container": "#00519f",
+              "on-error-container": "#752121",
+              "inverse-surface": "#0c0f10",
+              "secondary-dim": "#515359",
+              "tertiary-container": "#d9d7f8",
+              "tertiary": "#5d5c78",
+              "on-surface": "#2b3437",
+              "tertiary-fixed": "#d9d7f8",
+              "primary": "#005db6",
+              "on-tertiary-fixed": "#383751",
+              "error-dim": "#4e0309",
+              "on-secondary-container": "#505257",
+              "surface-tint": "#005db6",
+              "primary-fixed-dim": "#c0d5ff",
+              "on-secondary-fixed": "#3d3f45",
+              "inverse-primary": "#609efc",
+              "error-container": "#fe8983",
+              "on-surface-variant": "#586064",
+              "outline": "#737c7f",
+              "error": "#9f403d",
+              "outline-variant": "#abb3b7",
+              "on-tertiary-container": "#4b4a65",
+              "inverse-on-surface": "#9b9d9e",
+              "secondary-container": "#e2e2e9",
+              "secondary-fixed-dim": "#d3d4db",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#5a5b61",
+              "on-background": "#2b3437",
+              "primary-dim": "#0051a1"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar Component (Modified) -->
+<header class="flex justify-between items-center w-full px-6 py-3 max-w-full mx-auto bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#005db6] tracking-tighter">TechQuery</span>
+</div>
+<div class="flex items-center gap-2 md:gap-4">
+<button class="flex items-center gap-1.5 p-2 text-slate-500 hover:text-[#005db6] hover:bg-slate-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="hidden md:inline text-sm font-semibold font-['Manrope']">Help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-6 w-px bg-slate-200 mx-1"></div>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-slate-200 object-cover" data-alt="professional headshot of a technical engineer in a clean modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRxnrm2M1hNYM4saQAhKIprJ8x_AOWlnfF-FXOIdqoiRxHDW5qyAHjjDlfeZD2FalLJMRepDqtbKGMX0mnEUSAso4gAi1kGHlzDTbdvvHiFL9QGQ553mb7ES-ak5psfMTNJw0a8N3hulyqukMyFqUEG1IsqGAIndd0hAVk3NyVuSM5rsIkitlj4IfGQilCjmlEee1OBA1DoeLm_pdEL7BM--qv6jOUOqvsPehq2g7N5usZFEBkgezecUfNSppH8WEzFsPKa6lqYX0"/>
+</div>
+</header>
+<!-- Main Content Area (Centered) -->
+<main class="flex-1 flex flex-col">
+<!-- Content Canvas -->
+<section class="p-6 md:p-10 flex-1 bg-surface">
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col gap-1 text-center md:text-left">
+<h2 class="text-display-md text-3xl font-extrabold text-on-surface tracking-tight">Component Query System</h2>
+<p class="text-body-md text-on-surface-variant">Configure technical parameters to find specific industrial hardware models from our stable inventory.</p>
+</div>
+<!-- Query Configuration Module -->
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl shadow-sm border border-outline-variant/15">
+<!-- Selection Level 1 & 2 -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+<div class="space-y-2">
+<label class="block text-[0.6875rem] font-semibold text-on-surface-variant uppercase tracking-wider">Primary Category</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-highest border-none rounded-md px-4 py-3 text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:bg-white transition-all cursor-pointer">
+<option value="rails">Rails (导轨)</option>
+<option value="motors">Motors (马达)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-[0.6875rem] font-semibold text-on-surface-variant uppercase tracking-wider">Sub-Type Specification</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-highest border-none rounded-md px-4 py-3 text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:bg-white transition-all cursor-pointer">
+<option>Heavy Duty Rails</option>
+<option>Linear Motion Guides</option>
+<option>Miniature Precision</option>
+<option>Corrosion Resistant</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+<!-- Query Conditions Area (Dynamic Grid) -->
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-8">
+<!-- Field 1 -->
+<div class="space-y-1.5">
+<label class="block text-[0.6875rem] font-semibold text-on-surface-variant">Model Number</label>
+<input class="w-full bg-surface-container-highest border-none rounded-md px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="e.g. R-SERIES" type="text"/>
+</div>
+<!-- Field 2 -->
+<div class="space-y-1.5">
+<label class="block text-[0.6875rem] font-semibold text-on-surface-variant">Total Length (mm)</label>
+<input class="w-full bg-surface-container-highest border-none rounded-md px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="100 - 4000" type="number"/>
+</div>
+<!-- Field 3 -->
+<div class="space-y-1.5">
+<label class="block text-[0.6875rem] font-semibold text-on-surface-variant">Payload Capacity (kg)</label>
+<input class="w-full bg-surface-container-highest border-none rounded-md px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="Max load" type="number"/>
+</div>
+<!-- Field 4 -->
+<div class="space-y-1.5">
+<label class="block text-[0.6875rem] font-semibold text-on-surface-variant">Precision Class</label>
+<select class="w-full bg-surface-container-highest border-none rounded-md px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:bg-white transition-all appearance-none">
+<option>P0 (Standard)</option>
+<option>P5 (High)</option>
+<option>P2 (Ultra)</option>
+</select>
+</div>
+<!-- Field 5 -->
+<div class="space-y-1.5">
+<label class="block text-[0.6875rem] font-semibold text-on-surface-variant">Environmental Rating</label>
+<select class="w-full bg-surface-container-highest border-none rounded-md px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:bg-white transition-all appearance-none">
+<option>Standard</option>
+<option>Cleanroom Class 10</option>
+<option>Vacuum Compatible</option>
+</select>
+</div>
+<!-- Field 6 -->
+<div class="space-y-1.5">
+<label class="block text-[0.6875rem] font-semibold text-on-surface-variant">Mounting Orientation</label>
+<select class="w-full bg-surface-container-highest border-none rounded-md px-4 py-2.5 text-body-md focus:ring-2 focus:ring-primary focus:bg-white transition-all appearance-none">
+<option>Horizontal</option>
+<option>Vertical</option>
+<option>Inverted</option>
+</select>
+</div>
+</div>
+<!-- Search Button Column -->
+<div class="w-full md:w-auto md:pt-[1.4rem]">
+<button class="w-full md:w-auto bg-gradient-to-br from-primary to-primary-dim text-on-primary px-8 py-3 rounded-md font-bold flex items-center justify-center gap-2 shadow-md hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+                                Search
+                            </button>
+</div>
+</div>
+</div>
+<!-- Results Area (Full Width) -->
+<div class="w-full bg-white p-8 rounded-xl border border-outline-variant/15 flex flex-col justify-center min-h-[200px]">
+<div class="flex items-start gap-4">
+<div class="bg-primary-container p-3 rounded-lg text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<h3 class="text-[0.6875rem] font-bold text-on-surface-variant uppercase tracking-[0.1em] mb-1">Query Result</h3>
+<p class="text-2xl font-bold text-on-surface">查询结果：符合条件的型号为 <span class="text-primary">R-12345-HD</span></p>
+<div class="mt-4 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[0.6875rem] font-semibold">Stock: 24 units</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[0.6875rem] font-semibold">Lead time: 3 days</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[0.6875rem] font-semibold">Cert: ISO-9001</span>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded hover:bg-slate-800 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                                    Download Datasheet
+                                </button>
+<button class="px-4 py-2 border border-slate-200 text-on-surface text-xs font-bold rounded hover:bg-slate-50 transition-colors">
+                                    Compare Alternatives
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contextual Query Bar (Fixed Footer Shell) -->
+<footer class="mt-auto border-t border-slate-200 bg-white p-4">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center text-[0.6875rem] font-medium text-on-surface-variant gap-4">
+<div class="flex items-center gap-6">
+<span>TechQuery © 2024 Industrial Systems Division</span>
+<a class="hover:text-primary" href="#">Global Specifications</a>
+<a class="hover:text-primary" href="#">Support Portal</a>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-highest px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-sm" data-icon="cloud_done">cloud_done</span>
+<span>Last data sync: 12 minutes ago</span>
+</div>
+</div>
+</footer>
+</main>
+</body></html>
